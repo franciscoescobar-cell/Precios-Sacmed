@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Precios Planes Sacmed</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --shadow: 0 18px 40px rgba(16, 24, 40, 0.18);
+        --radius: 18px;
+      }
+
+      /* Fondo con overlay para legibilidad */
+      body {
+        min-height: 100vh;
+        background: linear-gradient(
+            180deg,
+            rgba(0, 40, 90, 0.55) 0%,
+            rgba(0, 40, 90, 0.35) 45%,
+            rgba(0, 40, 90, 0.6) 100%
+          ),
+          url("bg.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+      .main-logo {
+        height: 190px; /* tamaño base */
+        width: auto;
+        object-fit: contain;
+        display: inline-block;
+
+        /* efecto visual pro */
+        filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+      }
+      @media (max-width: 576px) {
+        .main-logo {
+          height: 56px; /* un poco más chico en móvil */
+        }
+      }
+      .pricing-title {
+        color: #ffffff;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        text-align: center;
+        text-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        margin-bottom: 6px;
+      }
+      
+      .topbar {
+        padding: 26px 0 18px;
+      }
+      /* Un “velo” suave para mejorar contraste general */
+      .page-overlay {
+        position: relative;
+      }
+      .page-overlay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 25% 10%,
+          rgba(255, 255, 255, 0.1),
+          transparent 40%
+        );
+        pointer-events: none;
+      }
+
+      .topbar {
+        padding: 18px 0 8px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        height: 34px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+      }
+      .brand .title {
+        color: #fff;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        margin: 0;
+        line-height: 1.1;
+        text-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Contenedor */
+      .pricing-wrap {
+        max-width: 1200px;
+      }
+
+      /* Grid: 5 en línea (lg+) usando flex-basis 20% */
+      .plans-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+      }
+      .plan-col {
+        flex: 1 1 260px; /* base responsiva */
+        max-width: 420px; /* evita cards gigantes en pantallas medianas */
+      }
+      @media (min-width: 992px) {
+        .plan-col {
+          flex: 0 0 calc(20% - 14.4px); /* 5 columnas (ajuste por gap) */
+          max-width: calc(20% - 14.4px);
+        }
+      }
+
+      /* Card */
+      .plan-card {
+        border: 0;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(6px);
+        position: relative;
+        min-height: 360px;
+      }
+
+      /* Top gradient band */
+      .plan-card .top-band {
+        padding: 18px 18px 14px 18px;
+        position: relative;
+      }
+
+      .plan-title {
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        line-height: 1.1;
+        margin: 0;
+      }
+
+      .plan-price {
+        font-weight: 900;
+        font-size: 40px;
+        line-height: 1;
+        margin: 6px 0 10px 0;
+      }
+
+      .iva-pill {
+        display: inline-block;
+        font-weight: 800;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      /* Content */
+      .plan-body {
+        padding: 14px 18px 18px 18px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .divider {
+        height: 2px;
+        opacity: 0.16;
+        margin: 10px 0;
+      }
+
+      .plan-strong {
+        font-weight: 900;
+      }
+
+      .plan-muted {
+        color: rgba(11, 27, 43, 0.75);
+        font-size: 0.95rem;
+      }
+
+      /* Curva inferior */
+      .plan-card::after {
+        content: "";
+        position: absolute;
+        left: -35%;
+        bottom: -55%;
+        width: 140%;
+        height: 90%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          rgba(255, 255, 255, 1) 0 62%,
+          transparent 63%
+        );
+        opacity: 0.95;
+        pointer-events: none;
+      }
+
+      /* Temas */
+      .theme-gray .top-band {
+        background: linear-gradient(180deg, #dcdcdc 0%, #f3f3f3 100%);
+      }
+      .theme-gray {
+        outline: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .theme-blue .top-band {
+        background: linear-gradient(180deg, #bfe8ff 0%, #e8f8ff 100%);
+      }
+      .theme-pink .top-band {
+        background: linear-gradient(180deg, #ffb7e6 0%, #ffd6f0 100%);
+      }
+      .theme-teal .top-band {
+        background: linear-gradient(180deg, #9ff3ee 0%, #d5fffb 100%);
+      }
+      .theme-purple .top-band {
+        background: linear-gradient(180deg, #d8b2ff 0%, #f0dcff 100%);
+      }
+
+      .theme-blue .accent {
+        color: #0b63a5;
+      }
+      .theme-pink .accent {
+        color: #b8007a;
+      }
+      .theme-teal .accent {
+        color: #0c7f78;
+      }
+      .theme-purple .accent {
+        color: #6a1fb3;
+      }
+
+      /* Botón contratar */
+      .btn-contratar {
+        border-radius: 12px;
+        font-weight: 800;
+        padding: 10px 12px;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      /* Pill inferior */
+      .bottom-pill {
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        color: #fff;
+        border-radius: 999px;
+        padding: 14px 18px;
+        font-weight: 900;
+        letter-spacing: 0.2px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      }
+
+      @media (max-width: 420px) {
+        .plan-price {
+          font-size: 34px;
+        }
+        .plan-card {
+          min-height: 340px;
+        }
+      }
+    </style>
+    
+  </head>
+
+  <body>
+    <div class="page-overlay">
+      <div class="container pricing-wrap">
+        <!-- Topbar con logo -->
+        <div class="topbar text-center">
+          <img src="logo.png" alt="Logo" class="main-logo mb-3" />
+          <h1 class="pricing-title">
+            Elige el plan ideal para tu centro médico.
+          </h1>
+        </div>
+        <br>
+        <!-- Pricing -->
+        <div id="plansRow" class="plans-row pb-2"></div>
+
+        <div class="d-flex justify-content-center my-4 my-md-5">
+          <div class="bottom-pill text-center w-100" style="max-width: 680px">
+            Todos los planes contemplan...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const plans = [
+        {
+          key: "starter",
+          title: "Plan Starter",
+          price: "$26.222",
+          iva: "+ IVA mensual",
+          theme: "theme-gray",
+          accentClass: "",
+          bullets: [
+            { type: "strong", text: "1 conexión concurrente" },
+            { type: "line" },
+            { type: "muted", text: "Conexión adicional:" },
+            { type: "strong", text: "($10.000 + IVA)" },
+            { type: "muted", text: "Para pequeñas consultas médicas." },
+          ],
+        },
+        {
+          key: "basic",
+          title: "Basic",
+          price: "$63.477",
+          iva: "+ IVA mensual",
+          theme: "theme-blue",
+          accentClass: "accent",
+          bullets: [
+            { type: "strong", text: "5 conexiones concurrentes" },
+            { type: "line" },
+            { type: "muted", text: "Conexión adicional:" },
+            { type: "strong", text: "($7.750 + IVA)" },
+            { type: "muted", text: "Para centros en crecimiento." },
+          ],
+        },
+        {
+          key: "medium",
+          title: "Medium",
+          price: "$97.702",
+          iva: "+ IVA mensual",
+          theme: "theme-pink",
+          accentClass: "accent",
+          bullets: [
+            { type: "strong", text: "10 conexiones concurrentes" },
+            { type: "line" },
+            { type: "muted", text: "Conexión adicional:" },
+            { type: "strong", text: "($7.750 + IVA)" },
+            {
+              type: "muted",
+              text: "Para centros en crecimiento con mediano flujo.",
+            },
+          ],
+        },
+        {
+          key: "gold",
+          title: "Gold",
+          price: "$146.553",
+          iva: "+ IVA mensual",
+          theme: "theme-teal",
+          accentClass: "accent",
+          bullets: [
+            { type: "strong", text: "20 conexiones concurrentes" },
+            { type: "line" },
+            { type: "muted", text: "Conexión adicional:" },
+            { type: "strong", text: "($7.750 + IVA)" },
+            {
+              type: "muted",
+              text: "Para centros consolidados con alto flujo.",
+            },
+          ],
+        },
+        {
+          key: "premium",
+          title: "Premium",
+          price: "$200.000",
+          iva: "+ IVA mensual",
+          theme: "theme-purple",
+          accentClass: "accent",
+          bullets: [
+            { type: "strong", text: "+30 conexiones concurrentes" },
+            { type: "line" },
+            { type: "muted", text: "Conexión adicional:" },
+            { type: "strong", text: "($7.200 + IVA)" },
+            {
+              type: "muted",
+              text: "Centro de alto volumen y necesidades avanzadas.",
+            },
+          ],
+        },
+      ];
+
+      // Cambia aquí el destino del botón
+      const contratarBaseUrl = "https://wa.me/56921139867?text=";
+
+      const row = document.getElementById("plansRow");
+
+      const el = (tag, cls, html) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (html !== undefined) n.innerHTML = html;
+        return n;
+      };
+
+      plans.forEach((p) => {
+        const col = el("div", "plan-col");
+        const card = el("div", `plan-card ${p.theme}`);
+
+        const top = el("div", "top-band");
+        top.appendChild(el("h3", `plan-title ${p.accentClass}`, p.title));
+        top.appendChild(el("div", `plan-price ${p.accentClass}`, p.price));
+        top.appendChild(el("div", "iva-pill", p.iva));
+
+        const body = el("div", "plan-body");
+
+        p.bullets.forEach((b) => {
+          if (b.type === "line") {
+            body.appendChild(el("div", "divider bg-dark"));
+            return;
+          }
+          const cls =
+            b.type === "strong"
+              ? `plan-strong ${p.accentClass}`
+              : b.type === "muted"
+              ? "plan-muted"
+              : "";
+          body.appendChild(el("div", cls, b.text));
+        });
+
+        // Botón
+        const btnWrap = el("div", "mt-3");
+        const btn = el(
+          "a",
+          `btn btn-light w-100 btn-contratar ${p.accentClass}`,
+          "Contratar"
+        );
+        btn.href =
+          contratarBaseUrl +
+          encodeURIComponent(
+            `Hola, estoy interesado en el plan ${p.title}. ¿Me pueden dar más información?`
+          );
+        btnWrap.appendChild(btn);
+        body.appendChild(btnWrap);
+
+        card.appendChild(top);
+        card.appendChild(body);
+        col.appendChild(card);
+        row.appendChild(col);
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
